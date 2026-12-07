@@ -10,10 +10,31 @@ const S={
 };
 const T={610:'Trên dưới đều âm (1)',611:'Trên dưới đều âm (2)',612:'Trấn áp Tư Mã Như! (1)',613:'Trấn áp Tư Mã Như! (2)',614:'Không phải đất lành (1)',615:'Không phải đất lành (2)',616:'Hung địa nhân gian (1)',617:'Hung địa nhân gian (2)',618:'Thất gia truyền pháp (1)',619:'Thất gia truyền pháp (2)',620:'Chấp kiếm giả (1)',621:'Chấp kiếm giả (2)',622:'Thanh niên dưới mặt nạ (1)',623:'Thanh niên dưới mặt nạ (2)',624:'Tử Huyền thượng tiên (1)',625:'Tử Huyền thượng tiên (2)',626:'Phong tình vạn chủng (1)',627:'Phong tình vạn chủng (2)',628:'Thế gian thê thảm (1)',629:'Thế gian thê thảm (2)',630:'Sự tình khác thường tất có yêu (1)',631:'Sự tình khác thường tất có yêu (2)',632:'Chủ... ta... ngoan (1)',633:'Chủ... ta... ngoan (2)',634:'Tự tìm đường chết (1)',635:'Tự tìm đường chết (2)',636:'Huyền U đại mộ (1)',637:'Huyền U đại mộ (2)',638:'Lại là một Huyền U Tông (1)',639:'Lại là một Huyền U Tông (2)',640:'Thiên đinh trấn yêu xà (1)',641:'Thiên đinh trấn yêu xà (2)',642:'Phong thư cuối cùng của Lý Tử Mai (1)',643:'Phong thư cuối cùng của Lý Tử Mai (2)',644:'Dụng tâm lương khổ (1)',645:'Dụng tâm lương khổ (2)'};
 const e=id=>document.getElementById(id);
+const TIEN_KEY='qa-reader.v1.tienhieplau.chapter';
+const TIEN_DEFAULT=1261, TIEN_MAX=2072;
+const tienValid=n=>Number.isInteger(n)&&n>=1&&n<=TIEN_MAX;
 const valid=n=>Number.isInteger(n)&&n>=1&&n<=MAX;
 let persistent=true;
 const read=k=>{try{return localStorage.getItem(k)}catch{persistent=false;return null}};
 const write=(k,v)=>{try{localStorage.setItem(k,String(v));return true}catch{persistent=false;return false}};
+let tienChapter=Number(read(TIEN_KEY));
+if(!tienValid(tienChapter))tienChapter=TIEN_DEFAULT;
+write(TIEN_KEY,tienChapter);
+function renderTien(){
+ e('tien-chapter').textContent=String(tienChapter);
+ if(document.activeElement!==e('tien-input'))e('tien-input').value=String(tienChapter);
+}
+e('tien-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ const value=String(e('tien-input').value).trim(),n=Number(value);
+ const status=e('tien-status');
+ if(!/^\d+$/.test(value)||!tienValid(n)){
+  status.textContent='Nhập số chương từ 1 đến '+TIEN_MAX+'.';status.classList.toggle('error',true);return;
+ }
+ tienChapter=n;const saved=write(TIEN_KEY,n);renderTien();
+ status.textContent=saved?'Đã lưu chương '+n+' tại Tiên Hiệp Lâu.':'Bộ nhớ bị chặn; chỉ lưu trong phiên hiện tại.';
+ status.classList.toggle('error',!saved);
+});
 const parse=v=>{
  const t=String(v||'').trim();
  if(/^\d+$/.test(t)){const n=Number(t);return valid(n)?{chapter:n}:null;}
@@ -192,7 +213,7 @@ const BACKUP_VERSION=1;
 let pendingBackup=null;
 function backupSnapshot(){
  return {version:BACKUP_VERSION,book:BOOK_ID,exportedAt:new Date().toISOString(),
- chapter,highest:Math.max(highest,chapter),previous:valid(previousBookmark)?previousBookmark:null,
+ chapter,highest:Math.max(highest,chapter),previous:valid(previousBookmark)?previousBookmark:null,tienChapter,
  source,recent:recent.slice(0,12).map(x=>({chapter:x.chapter,source:x.source,at:x.at})),
  updatedAt:read(K.updated)||null};
 }
@@ -214,7 +235,7 @@ function validateBackup(data){
   found.add(key);clean.push({chapter:item.chapter,source:item.source,at:item.at});
  }
  return {chapter:data.chapter,highest:Math.max(data.chapter,data.highest),
-  previous:valid(data.previous)?data.previous:0,source:data.source,recent:clean.slice(0,12)};
+  previous:valid(data.previous)?data.previous:0,source:data.source,recent:clean.slice(0,12),tienChapter:tienValid(data.tienChapter)?data.tienChapter:null};
 }
 e('backup-export').addEventListener('click',()=>{
  try{
@@ -255,6 +276,7 @@ e('backup-confirm').addEventListener('click',()=>{
  chapter=imported.chapter;
  highest=Math.max(highest,imported.highest,chapter);
  source=imported.source;
+ if(tienValid(imported.tienChapter)){tienChapter=imported.tienChapter;write(TIEN_KEY,tienChapter);renderTien();}
  const merged=[...imported.recent,...recent].sort((a,b)=>b.at-a.at);
  const seen=new Set();
  recent=merged.filter(item=>{
@@ -281,6 +303,7 @@ for(const k of Object.keys(S)){
  e('source-'+k).addEventListener('click',()=>{source=k;write(K.source,source);render();formMsg('Đã chọn '+S[source].label+'.')});
 }
 function resync(){
+ const tn=Number(read(TIEN_KEY));if(tienValid(tn))tienChapter=tn;renderTien();
  const n=Number(read(K.chapter)),s=read(K.source);
  if(valid(n))chapter=n;if(S[s])source=s;
  highest=Math.max(highest,Number(read(K.max))||1,chapter);
@@ -289,7 +312,7 @@ function resync(){
  recent=loadRecent();
  render();
 }
-window.addEventListener('storage',ev=>{if([K.chapter,K.source,K.max,K.previous,K.recent,K.updated].includes(ev.key))resync()});
+window.addEventListener('storage',ev=>{if([K.chapter,K.source,K.max,K.previous,K.recent,K.updated,TIEN_KEY].includes(ev.key))resync()});
 window.addEventListener('pageshow',resync);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resync()});
 let dockFrame=0;
@@ -306,7 +329,7 @@ window.addEventListener('resize',updateDock);
 function updateNetworkState(){e('offline-status').hidden=navigator.onLine!==false}
 window.addEventListener('online',updateNetworkState);
 window.addEventListener('offline',updateNetworkState);
-render();updateNetworkState();
+renderTien();render();updateNetworkState();
 updateDock();
 // Read only a small static index: never fetch or store full copyrighted chapters.
 // On offline visits, the shell's known titles remain available.

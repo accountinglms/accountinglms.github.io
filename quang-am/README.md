@@ -15,7 +15,7 @@ Website tĩnh độc lập, không dùng Floot khi vận hành. Giao diện đ�
 
 **Cách ly kỹ thuật hiện tại:** Cùng một repository và tên miền GitHub Pages nhưng ứng dụng ở hai đường dẫn khác nhau; Tủ Đọc có tài nguyên và Service Worker giới hạn trong `/quang-am/`. Trình duyệt vẫn chia sẻ vùng `localStorage` theo *origin* (không theo đường dẫn), vì vậy Tủ Đọc sử dụng riêng bộ khóa có tiền tố `qa-reader.`, không đọc/chỉnh dữ liệu học tập. Chưa phải là hai repository hoặc hai origin độc lập hoàn toàn. Nếu cần cách ly tuyệt đối, hãy chuyển `quang-am/` sang repository + tên miền riêng.
 
-**Nguyên tắc sản phẩm:** Giữ nguyên bản truyện từ nguồn được phép liên kết (ưu tiên văn phong TruyenHay), không thay bằng tóm tắt; tối ưu đọc tiếp, chuyển chương, lưu dấu trang, trải nghiệm iPhone; không đưa tính năng học tập hay kế toán vào Tủ Đọc.
+**Nguyên tắc sản phẩm:** Giữ nguyên bản truyện từ nguồn được phép liên kết (ưu tiên Tiên Hiệp Lâu, sau đó TruyenHay và Việt Nam Thư Quán), không thay bằng tóm tắt; tối ưu đọc tiếp, chuyển chương, lưu dấu trang, trải nghiệm iPhone; không đưa tính năng học tập hay kế toán vào Tủ Đọc.
 
 ## Truy cập
 
@@ -69,3 +69,9 @@ Sao chép **toàn bộ tệp trong thư mục này** vào gốc repository mới
 - \`node --check app.js\` và \`node --check sw.js\`
 - Test trên iPhone: ghim ra màn hình chính bằng Safari → Share → Add to Home Screen.
 - Mọi file tự chứa, không có cơ sở dữ liệu, secrets hoặc dependency build.
+
+## Nguồn ưu tiên Tiên Hiệp Lâu
+
+- Mục lục: https://lautienhiep.vercel.app/books/604-quang-am-chi-ngoai
+- Hiển thị trước hai nguồn cũ. Mốc khởi tạo 1261, lưu riêng trong qa-reader.v1.tienhieplau.chapter; cập nhật thủ công trong khoảng 1–2072. Không ghi đè dấu trang TruyenHay/Thư Quán hoặc tự suy đoán tương ứng chương.
+- Mở mục lục gốc, không tạo đường dẫn chương chưa xác minh, không thu thập toàn văn. Bản sao lưu JSON hỗ trợ mốc Tiên Hiệp Lâu tùy chọn, tương thích bản cũ.

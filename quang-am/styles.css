@@ -218,3 +218,6 @@ body{background:var(--paper)}
 
 /* Prevent iOS Safari auto-zooming when focusing chapter input. */
 @media(max-width:560px){.chapter-form input{font-size:16px}}
+
+/* Independent priority source, responsive and scoped to the reader. */
+.priority-reader{margin-bottom:24px;padding:24px 29px}.priority-reader h2{font:500 clamp(23px,4vw,32px)/1.3 var(--serif);margin:10px 0}.priority-reader .panel-hint{margin:0 0 16px}.priority-reader .chapter-form{margin-top:16px}.tien-form-row{display:flex;gap:8px;align-items:stretch}.tien-form-row input{flex:1;min-width:0;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:6px}.tien-form-row button{flex:0 0 auto;min-height:44px}.priority-reader #tien-open{min-height:44px}.priority-reader .form-message{margin-bottom:0}@media(max-width:560px){.priority-reader{padding:20px;margin-bottom:15px}}
