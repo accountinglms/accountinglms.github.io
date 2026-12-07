@@ -147,3 +147,21 @@ test("history stays limited to 12 entries",()=>{
  assert.ok(history.length<=12);
  assert.equal(history[0].chapter,649);
 });
+
+test("priority source starts at 1261 and keeps independent progress",()=>{
+ const s=session(starting());
+ const key="qa-reader.v1.tienhieplau.chapter";
+ assert.equal(s.data.get(key),"1261");
+ assert.equal(s.element("tien-chapter").textContent,"1261");
+ assert.equal(s.data.get(K.chapter),"617");
+ s.element("tien-input").value="1262";
+ s.element("tien-form").trigger("submit",{preventDefault(){}});
+ assert.equal(s.data.get(key),"1262");
+ assert.equal(s.data.get(K.chapter),"617");
+ assert.equal(s.data.get(K.max),"620");
+ assert.equal(session(Object.fromEntries(s.data)).element("tien-chapter").textContent,"1262");
+ s.element("tien-input").value="2073";
+ s.element("tien-form").trigger("submit",{preventDefault(){}});
+ assert.equal(s.data.get(key),"1262");
+ assert.ok(html.indexOf('id="tien-open"')<html.indexOf('id="source-truyenhay"'));
+});

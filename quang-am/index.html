@@ -35,6 +35,18 @@
     </div>
     <div class="masthead-sign" aria-hidden="true"><span>光</span><span>阴</span><span>之</span><span>外</span></div>
   </div>
+  <section class="hero-card priority-reader" aria-labelledby="tien-heading">
+    <p class="eyebrow eyebrow-red">NGUỒN 01 / ƯU TIÊN</p>
+    <h2 id="tien-heading">Tiên Hiệp Lâu · Chương <span id="tien-chapter">1261</span></h2>
+    <p class="panel-hint">Dấu trang riêng theo số chương của Tiên Hiệp Lâu, không ảnh hưởng tiến độ các nguồn khác.</p>
+    <a class="btn btn-primary" id="tien-open" href="https://lautienhiep.vercel.app/books/604-quang-am-chi-ngoai" target="_blank" rel="noopener noreferrer">Mở mục lục Tiên Hiệp Lâu ↗</a>
+    <p class="link-context">Chọn chương đã lưu tại mục lục. Số chương có thể khác bản TruyenHay.</p>
+    <form id="tien-form" class="chapter-form">
+      <label class="field-label" for="tien-input">Cập nhật chương Tiên Hiệp Lâu (1–2072)</label>
+      <div class="tien-form-row"><input id="tien-input" type="text" inputmode="numeric" autocomplete="off" value="1261"><button class="btn btn-small btn-primary" type="submit">Lưu chương</button></div>
+      <p id="tien-status" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+  </section>
   <div class="workspace">
     <section class="hero-card" aria-labelledby="progress-heading">
       <div class="section-line">
@@ -73,7 +85,7 @@
         <span class="side-meta">DẤU TRANG CÁ NHÂN</span>
       </div>
       <h2 id="quick-title">Cập nhật chương</h2>
-      <p class="panel-hint">Chọn đúng chương muốn quay lại. Chỉ cần lưu một lần.</p>
+      <p class="panel-hint">Dấu trang TruyenHay và Thư Quán. Mốc Tiên Hiệp Lâu được lưu riêng ở phía trên.</p>
       <form id="update-form" class="chapter-form">
         <label class="field-label" for="chapter-input">Số chương hoặc đường dẫn</label>
         <input id="chapter-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Ví dụ: 617 hoặc dán URL" value="614">
@@ -84,7 +96,7 @@
         <p id="form-message" class="form-message" aria-live="polite"></p>
       </form>
       <div class="source-setting">
-        <div class="setting-header"><p class="field-label">NGUỒN ĐỌC</p><span>TruyenHay là bản ưu tiên</span></div>
+        <div class="setting-header"><p class="field-label">NGUỒN ĐỌC</p><span>02 · TruyenHay / 03 · Thư Quán</span></div>
         <div class="segmented" role="group" aria-label="Chọn nguồn truyện">
           <button id="source-truyenhay" type="button" class="active" aria-pressed="true">TruyenHay</button>
           <button id="source-thuvien" type="button" aria-pressed="false">Thư Quán</button>
